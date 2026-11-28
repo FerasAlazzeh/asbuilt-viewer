@@ -80,8 +80,19 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 
-# Database: SQLite by default; set ORACLE_* env vars to use Oracle (as in the original deployment).
-if os.environ.get('ORACLE_NAME'):
+# Database: SQLite by default; set POSTGRES_* for PostgreSQL or ORACLE_* for Oracle.
+if os.environ.get('POSTGRES_NAME'):
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.environ['POSTGRES_NAME'],
+            'USER': os.environ.get('POSTGRES_USER', ''),
+            'PASSWORD': os.environ.get('POSTGRES_PASSWORD', ''),
+            'HOST': os.environ.get('POSTGRES_HOST', 'localhost'),
+            'PORT': os.environ.get('POSTGRES_PORT', '5432'),
+        }
+    }
+elif os.environ.get('ORACLE_NAME'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.oracle',

@@ -64,7 +64,9 @@ In search, values in the same dimension are OR'd, different dimensions are AND'd
 | `TIME_ZONE` | `UTC` | e.g. `America/Los_Angeles`; dates in the admin use it |
 | `MEDIA_ROOT` | `./media` | where uploaded files are stored when not using S3 |
 | `AWS_STORAGE_BUCKET_NAME` | unset (local disk) | store uploaded files in this S3 bucket, see **File storage** |
-| `ORACLE_NAME`, `ORACLE_USER`, `ORACLE_PASSWORD`, `ORACLE_HOST`, `ORACLE_PORT` | unset (SQLite) | use Oracle instead of SQLite (`pip install -r requirements-optional.txt`) |
+| `DJANGO_SECURE_SSL` | `0` | `1` enables HTTPS redirect, HSTS, and secure session/CSRF cookies |
+| `POSTGRES_NAME`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT` | unset (SQLite) | use PostgreSQL instead of SQLite (`pip install "psycopg[binary]"`) |
+| `ORACLE_NAME`, `ORACLE_USER`, `ORACLE_PASSWORD`, `ORACLE_HOST`, `ORACLE_PORT` | unset (SQLite) | use Oracle instead of SQLite (`pip install oracledb`) |
 
 ## File storage
 
