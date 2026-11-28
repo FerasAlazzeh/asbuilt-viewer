@@ -1,0 +1,268 @@
+.float-right{
+    float: right;
+    color: white;
+    margin-right: 20px;
+}
+
+.m-0{
+    padding: 15px;
+}
+
+.z-index-top{
+    z-index: 100000 !important;
+    position: relative !important;
+}
+
+.p-2{
+    padding-right: 6px;
+}
+
+
+body {
+    background-color: #eee;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1.2em;
+    margin: 0;
+    overflow: hidden;
+    position: fixed;
+}
+
+.demo-header {
+    background-color: grey;
+    color: white;
+    width: 100%;
+    font-weight: bold;
+    height: 44px;
+    border-bottom: 4px solid #010101;
+    border-bottom-color: black;
+}
+
+.demo-header-title {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 25px;
+    padding: 15px;
+    float: left;
+    position: relative;
+}
+
+
+.responsive {
+    width: auto !important; /*override the width below*/
+    height: 100%;
+    max-height: 90px;
+    max-width: 678px;
+    float: left;
+    clear: both;
+}
+
+.my-dock-manager {
+    background-color: #F8F8F8;
+    clear: both;
+}
+
+.solution-window {
+    width: 300px;
+    height: 200px;
+    background-color: #eee;
+}
+
+.output-window {
+    width: 300px;
+    height: 200px;
+    background-color: #eee;
+}
+
+.properties-window {
+    width: 300px;
+    height: 200px;
+    background-color: #eee;
+}
+
+.editor1-window {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+}
+
+.editor-host {
+    height: auto;
+    overflow: visible;
+}
+
+.activeline {
+    background: #e8f2ff !important;
+}
+
+/*this dictates the boundaries*/
+.map-size {
+    width: 100%;
+    height: 100%;
+}
+
+.btn-angle {
+    width: 40px;
+    height: 30px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    background-color: white;
+    border-color: darkgrey;
+    font-weight: bold;
+}
+
+/*new stuff*/
+
+.leaflet-zoom-box-control {
+    font-size: 18px;
+}
+
+.leaflet-zoom-box-control.active a {
+    color: #FFF;
+    background-color: #CCC;
+    /*src: https://design.google.com/icons/#ic_center_focus_strong*/
+    background-image: url(data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gICAgPHBhdGggZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIvPiAgICA8cGF0aCBkPSJNMTIgOGMtMi4yMSAwLTQgMS43OS00IDRzMS43OSA0IDQgNCA0LTEuNzkgNC00LTEuNzktNC00LTR6bS03IDdIM3Y0YzAgMS4xLjkgMiAyIDJoNHYtMkg1di00ek01IDVoNFYzSDVjLTEuMSAwLTIgLjktMiAydjRoMlY1em0xNC0yaC00djJoNHY0aDJWNWMwLTEuMS0uOS0yLTItMnptMCAxNmgtNHYyaDRjMS4xIDAgMi0uOSAyLTJ2LTRoLTJ2NHoiLz48L3N2Zz4=);
+}
+
+.leaflet-zoom-box-crosshair {
+    cursor: crosshair !important;
+}
+
+.leaflet-zoom-box-icon {
+    background: transparent no-repeat center center;
+    /*src: https://design.google.com/icons/#ic_crop_free*/
+    background-image: url(data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDAwMDAwIiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gICAgPHBhdGggZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIvPiAgICA8cGF0aCBkPSJNMyA1djRoMlY1aDRWM0g1Yy0xLjEgMC0yIC45LTIgMnptMiAxMEgzdjRjMCAxLjEuOSAyIDIgMmg0di0ySDV2LTR6bTE0IDRoLTR2Mmg0YzEuMSAwIDItLjkgMi0ydi00aC0ydjR6bTAtMTZoLTR2Mmg0djRoMlY1YzAtMS4xLS45LTItMi0yeiIvPjwvc3ZnPg==);
+}
+
+.leaflet-zoom-box-icon.leaflet-disabled {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjQkJCQkJCIiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gICAgPHBhdGggZD0iTTAgMGgyNHYyNEgweiIgZmlsbD0ibm9uZSIvPiAgICA8cGF0aCBkPSJNMyA1djRoMlY1aDRWM0g1Yy0xLjEgMC0yIC45LTIgMnptMiAxMEgzdjRjMCAxLjEuOSAyIDIgMmg0di0ySDV2LTR6bTE0IDRoLTR2Mmg0YzEuMSAwIDItLjkgMi0ydi00aC0ydjR6bTAtMTZoLTR2Mmg0djRoMlY1YzAtMS4xLS45LTItMi0yeiIvPjwvc3ZnPg==);
+}
+
+
+.icon-remove-sign {
+    font-size: 15px;
+    background: transparent;
+}
+
+#noHover:hover {
+    color: black;
+    font-size: 1em;
+}
+
+.btn {
+    border: 2px solid black;
+    background-color: #F5F5F5;
+    color: black;
+    padding: 14px 28px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 15px;
+}
+
+.btn-small {
+    border: 2px solid black;
+    background-color: #F5F5F5;
+    color: black;
+    padding: 5px 5px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 15px;
+    text-decoration: none;
+}
+.btn-small:hover{
+    background-color: #0477BD;
+    color: white;
+}
+
+/* Red */
+.danger {
+    background-color: ghostwhite;
+    color: black;
+    border: 2px solid #ddd;
+}
+
+.danger:hover {
+    background: #0477BD;
+    color: white;
+}
+
+.w2ui-col-header:hover,
+.w2ui-head:hover,
+button:hover,
+#grid_cnnResults_check_all:hover {
+    cursor: pointer;
+}
+
+.thumbnails {
+    text-align: center;
+    padding: 20px;
+}
+
+.thumbnails p {
+    text-align: center;
+    margin-top: 5px;
+    line-height: 20px;
+    font-size: 15px;
+
+}
+
+.border-img:hover {
+    cursor: pointer;
+}
+
+.thumbnails img {
+    width: 85%;
+    height: auto;
+    margin-top: 10px;
+}
+
+.search_all {
+    overflow-y: scroll;
+    width: 100%;
+    height: 100%;
+    background-color: #eee;
+}
+
+#control_table {
+    font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    margin-left: 20px;
+    table-layout: fixed;
+    width: 50%;
+}
+
+
+
+
+
+#control_table td, #customers th {
+    border: 2px solid #ddd;
+    padding: 8px;
+}
+
+#control_table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+#control_table tr:hover {
+    background-color: #ddd;
+}
+
+#control_table th {
+    padding-top: 12px;
+    padding-left: 10px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #0477BD;
+    color: white;
+}
+#awesomplete_list_10{
+    text-indent: -10px;
+    padding-left: 10px;
+    width: 250px;
+}
+/* Disabled map buttons (e.g. zoom out when fully zoomed out) should look greyed out, not blank.
+   The bundled leaflet.css sets them to whitesmoke, which is invisible on the button background. */
+.leaflet-container .leaflet-bar a.leaflet-disabled {
+    color: #bbb;
+}

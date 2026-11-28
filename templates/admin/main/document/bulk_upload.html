@@ -1,0 +1,90 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <script src="{% url 'admin:jsi18n' %}"></script>
+    {{ media }}
+    <script src="{% static 'asbuilt/js/admin-bulk-upload.js' %}" defer></script>
+{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div class="bulk">
+    <header class="bulk-head">
+        <h1>Upload documents</h1>
+        <p>Drop in many files at once. Each file becomes a document titled from its file name
+           (<code>C-1234-EL-001.jpg</code> becomes “C-1234-EL-001”), with the type and tags you choose here.
+           If a document with that title already exists, the file is added to it instead; existing documents keep their tags.</p>
+    </header>
+
+    {% if form.non_field_errors %}
+        <div class="bulk-error">{{ form.non_field_errors|join:" " }}</div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" id="bulk-form" novalidate>
+        {% csrf_token %}
+
+        <section class="bulk-card">
+            <h2><span class="bulk-step">1</span> What are you uploading?</h2>
+            <div class="bulk-grid">
+                {% for field in form %}{% if field.name == 'document_type' or field.name == 'kind' or field.name == 'date' %}
+                    <div class="bulk-field field-{{ field.name }}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<p class="bulk-help">{{ field.help_text }}</p>{% endif %}
+                        {% for error in field.errors %}<p class="bulk-field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endif %}{% endfor %}
+            </div>
+        </section>
+
+        <section class="bulk-card">
+            <h2><span class="bulk-step">2</span> Tags for the new documents</h2>
+            <p class="bulk-help" id="bulk-tags-hint">Choose a document type to see its tags.</p>
+            <div class="bulk-grid">
+                {% for field in dimension_fields %}
+                    <div class="bulk-field field-{{ field.name }}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<p class="bulk-help">{{ field.help_text }}</p>{% endif %}
+                        {% for error in field.errors %}<p class="bulk-field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="bulk-card">
+            <h2><span class="bulk-step">3</span> Files</h2>
+            <label class="dropzone" id="bulk-dropzone" for="{{ form.files.id_for_label }}">
+                <span class="material-symbols-outlined dropzone-icon">upload_file</span>
+                <strong>Drop files here</strong>
+                <span>or click to choose</span>
+                <input type="file" name="files" id="{{ form.files.id_for_label }}" multiple>
+            </label>
+            {% for error in form.files.errors %}<p class="bulk-field-error">{{ error }}</p>{% endfor %}
+            <ul class="bulk-files" id="bulk-files"></ul>
+        </section>
+
+        <div class="bulk-actions">
+            <span id="bulk-summary" class="bulk-help"></span>
+            <button type="submit" id="bulk-submit" class="bulk-button">Upload</button>
+        </div>
+    </form>
+
+    {% if results %}
+        <section class="bulk-card">
+            <h2>Results</h2>
+            <ul class="bulk-files bulk-results">
+                {% for r in results %}
+                    <li class="bulk-file is-{{ r.status }}">
+                        <span class="bulk-file-name">{{ r.file }}</span>
+                        <span class="bulk-file-status">{% if r.url %}<a href="{{ r.url }}">{{ r.message }}</a>{% else %}{{ r.message }}{% endif %}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

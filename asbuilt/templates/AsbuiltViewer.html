@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="{% static 'asbuilt/img/logo.svg' %}">
+    <title>{{ product_name }}</title>
+
+
+    <!--font awesome-->
+    <link rel="stylesheet" href="{% static 'asbuilt/css/font-awesome.css' %}">
+
+    <!--dock manager-->
+    <link rel="stylesheet" href="{% static 'asbuilt/css/dock-manager.css' %}">
+
+    <!--custom css for this page, most css for this page can be found here-->
+    <link rel="stylesheet" href="{% static 'asbuilt/css/asbuilt.css' %}">
+
+    <!--awesome complete-->
+    <link rel="stylesheet" href="{% static 'asbuilt/js/awesomplete/awesomplete.css' %}"/>
+
+    <!--rotate leaflet-->
+    <link rel="stylesheet" href="{% static 'asbuilt/js/Leaflet-rotate/dist/leaflet.css' %}"/>
+
+    <!--fullscreen leaflet-->
+    <link rel="stylesheet" type="text/css"
+          href=" {% static 'asbuilt/js/leaflet.fullscreen-master/Control.FullScreen.css' %}">
+
+    <!--leaflet home zoom plugin-->
+    <link rel="stylesheet" type="text/css"
+          href="{% static 'asbuilt/js/leaflet.zoomhome-master/dist/leaflet.zoomhome.css' %}">
+
+    <!--app look and feel, overrides the styles above-->
+    <link rel="stylesheet" href="{% static 'asbuilt/css/app.css' %}">
+
+</head>
+<body>
+
+
+{% include "partials/header.html" %}
+
+<!-- the dock manager lays out the panels below (search, viewer tabs, description) -->
+<div id="my_dock_manager" class="my-dock-manager"></div>
+
+<!------------------------------------ SEARCH PANEL ------------------------------------>
+<!-- built by asbuilt-search.js from the configured document types and dimensions -->
+<div id="search" caption="Search" class="search_all search-panel">
+    <form class="search-form" onsubmit="return false;" autocomplete="off">
+        <div class="sp-section">
+            <span class="sp-label">Document type</span>
+            <div class="pills" id="doc_type_pills"></div>
+        </div>
+        <div class="sp-section" id="file_kind_section">
+            <span class="sp-label">File</span>
+            <div class="pills pills-small" id="file_kind_pills"></div>
+        </div>
+        <div class="sp-section">
+            <div class="search-box">
+                <i class="icon-search"></i>
+                <input id="title_input" type="search" placeholder="Title starts with…">
+            </div>
+        </div>
+        <div class="sp-section">
+            <div class="sp-section-head">
+                <span class="sp-label">Filters</span>
+                <button type="button" id="clear_all" class="link-button">Clear all</button>
+            </div>
+            <div id="search_fields"></div>
+        </div>
+    </form>
+    <div class="results-head"><span id="search_results"></span></div>
+    <div class="thumbnails"></div>
+</div>
+
+<!------------------------------------ HELP (CONTROLS TAB) ------------------------------------>
+<div id="view" caption="Controls" class="editor1-window editor-host">
+    <div class="help">
+        <h1>{{ product_name }}</h1>
+        <p class="help-lead">Pick a document type on the left, narrow it down with filters, then open a result to view it here.</p>
+
+        <h2>Keyboard shortcuts</h2>
+        <table class="shortcuts">
+            <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous / next result in the open tab</td></tr>
+            <tr><td><kbd>Space</kbd> or <i class="icon-search"></i></td><td>Zoom to the drawing’s home view (usually the title block)</td></tr>
+            <tr><td><kbd>0</kbd> or <i class="icon-resize-small"></i></td><td>Reset zoom: show the whole sheet</td></tr>
+        </table>
+
+        <h2>Tips</h2>
+        <ul>
+            <li>Results update as you change filters. Picking a value also finds documents tagged with its sub-values: a street finds all of its segments.</li>
+            <li>Title search matches the start of the title: “A” finds every title beginning with A.</li>
+            <li>Images and PDFs open here; multi-page PDFs have a page picker at the top right of the map. Other files (e.g. CAD) are listed as downloads.</li>
+            <li>Each result opens in its own tab; drag tabs and panels to rearrange them.</li>
+            <li>To change where <kbd>Space</kbd> and the home button go for a drawing, zoom to the spot and press the pin <i class="icon-pushpin"></i> button on the map. It’s saved for everyone; the undo <i class="icon-undo"></i> button resets it. The default for each document type is set in Admin.</li>
+            <li>If the arrow keys stop responding after rearranging tabs, click the drawing’s tab once.</li>
+        </ul>
+
+        <p class="help-credit">Developed by Feras Alazzeh</p>
+    </div>
+</div>
+
+<!------------------------------------ DESCRIPTION PANEL ------------------------------------>
+<div id="data" caption="Description" class="description-panel">
+    <div class="desc">
+        <button type="button" class="nav-btn" id="previous_drawing" title="Previous result (←)"><i class="icon-chevron-left"></i></button>
+        <div class="desc-body">
+            <div class="desc-head">
+                <h2 id="doc_title"></h2>
+                <span id="doc_position" class="desc-position"></span>
+                <a id="doc_download" class="desc-download" target="_blank" rel="noopener" style="display: none;"><i class="icon-download-alt"></i> Download</a>
+            </div>
+            <dl id="doc_tags" class="tag-grid"></dl>
+            <p id="doc_empty" class="desc-empty">Open a result to see its details here.</p>
+        </div>
+        <button type="button" class="nav-btn" id="next_drawing" title="Next result (→)"><i class="icon-chevron-right"></i></button>
+    </div>
+</div>
+
+<!---------------------------STRAIGHT OUT OF THE BOX PLUGINS UNTOUCHED--------------------------------------->
+
+<!--PDF.js, loaded by the viewer the first time a PDF is opened (static/asbuilt/js/pdfjs)-->
+<script>
+    window.PDFJS = {
+        lib: "{% static 'asbuilt/js/pdfjs/pdf.min.mjs' %}",
+        worker: "{% static 'asbuilt/js/pdfjs/pdf.worker.min.mjs' %}"
+    };
+</script>
+
+<!--jquery-->
+<script src="{% static 'asbuilt/js/jquery/jquery-3.1.1.min.js' %}" type="text/javascript"></script>
+
+<!--lazy load plugin-->
+<script src="{% static 'asbuilt/js/asbuilt-viewer-js/lazyload.js' %}" type="text/javascript"></script>
+
+<!--rotate leaflet core-->
+<script type="text/javascript" src="{% static 'asbuilt/js/Leaflet-rotate/build/deps.js' %}"></script>
+<script src="{% static 'asbuilt/js/Leaflet-rotate/debug/leaflet-include.js' %}"></script>
+
+<!--leaflet full screen plugin-->
+<script language="javascript" type="text/javascript"
+        src="{% static 'asbuilt/js/leaflet.fullscreen-master/Control.FullScreen.js' %}"></script>
+
+<!--pan zoom function leaflet-->
+<script language="javascript" type="text/javascript"
+        src="{% static 'asbuilt/js/asbuilt-viewer-js/pan-zoom.js' %}"></script>
+
+
+<!--leaflet zoom to bottom right plugin-->
+<script src="{% static 'asbuilt/js/leaflet.zoomhome-master/dist/leaflet.zoomhome.js' %}"
+        type="text/javascript"></script>
+
+<!--awesomecomplete js plugin-->
+<script src="{% static 'asbuilt/js/awesomplete/awesomplete.js' %}"></script>
+<!---------------------------END--------------------------------------->
+
+<!----------------------EVERYTHING BELOW HAS BEEN EDITED AND CONTAINS IMPLEMENTATION CODE OR HAS BEEN ADDED TOO --------------------------------------------->
+
+<!--root api-->
+<script src="{% static 'asbuilt/js/root_api.js' %}" type="text/javascript"></script>
+
+<!--dockspawn js, has been edited, has custom code-->
+<script src="{% static 'asbuilt/js/asbuilt-viewer-js/dockspawn.js' %}" type="text/javascript"></script>
+
+<!--custom rotate button leaflet-->
+<script src="{% static 'asbuilt/js/asbuilt-viewer-js/rotation_button_add_on.js' %}" type="text/javascript"></script>
+
+<!--all js code that deals with creating new tabs, populating meta data, traversing through images-->
+<script src="{% static 'asbuilt/js/asbuilt-viewer-js/asbuilt-dock-managment.js' %}" type="text/javascript"></script>
+
+<!--custom asbuilt search for all api and search related javascript-->
+<script src="{% static 'asbuilt/js/asbuilt-viewer-js/asbuilt-search.js' %}" type="text/javascript"></script>
+
+<!---------------------------END--------------------------------------->
+</body>
+</html>

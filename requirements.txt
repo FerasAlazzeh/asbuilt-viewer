@@ -1,0 +1,5 @@
+Django>=5.2,<5.3
+djangorestframework>=3.15
+django-filter>=24.0
+Pillow>=10.0
+django-unfold>=0.70

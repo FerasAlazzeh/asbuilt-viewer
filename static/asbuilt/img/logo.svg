@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Drawing sheet logo">
+  <rect width="64" height="64" rx="8" fill="#0477BD"/>
+  <!-- drawing sheet -->
+  <rect x="10" y="14" width="44" height="36" rx="1.5" fill="none" stroke="#fff" stroke-width="3"/>
+  <!-- linework -->
+  <path d="M16 26h18M25 20v18" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- title block -->
+  <rect x="36" y="38" width="15" height="9" fill="#fff"/>
+</svg>

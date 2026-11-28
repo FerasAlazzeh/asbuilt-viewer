@@ -1,0 +1,818 @@
+/* App look and feel. Loaded after the older stylesheets (asbuilt.css, dock-manager.css) and overrides them. */
+
+:root {
+    --accent: #0477BD;
+    --accent-dark: #035a93;
+    --accent-soft: #e6f1f9;
+    --ink: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --header: #1e293b;
+    --radius: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--surface-2);
+    line-height: 1.4;
+}
+
+/* ------------------------------------------------------------------ header */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 52px;
+    padding: 0 16px;
+    background: var(--header);
+    color: #fff;
+    box-sizing: border-box;
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.app-logo {
+    width: 30px;
+    height: 30px;
+    display: block;
+}
+
+.app-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.app-nav form {
+    display: flex;
+    margin: 0 0 0 8px;
+}
+
+.app-nav a,
+.app-nav-logout {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: #cbd5e1;
+    font: 500 14px var(--font);
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.app-nav a:hover,
+.app-nav-logout:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.app-nav a.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.app-nav-logout {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ------------------------------------------------------------------ dock panels and tabs */
+
+.my-dock-manager {
+    background: var(--line);
+}
+
+.panel-titlebar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    height: 30px;
+}
+
+.panel-titlebar-text {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 9px;
+    padding-left: 14px;
+}
+
+.panel-content {
+    background: var(--surface);
+}
+
+.splitbar-horizontal,
+.splitbar-vertical {
+    background: var(--line);
+}
+
+.tab-host,
+.tab-content {
+    background: var(--surface);
+}
+
+.tab-handle-list-container {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    height: 32px;
+}
+
+.tab-handle {
+    height: 32px;
+    background: transparent;
+    color: var(--muted);
+    box-shadow: none;
+    border-radius: 0;
+    border-right: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tab-handle:hover {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.tab-handle-selected {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.tab-handle-text {
+    margin: 8px 6px 0 12px;
+}
+
+.tab-handle-close-button {
+    margin: 8px 10px 0 2px;
+    color: var(--muted);
+}
+
+.tab-handle-close-button:hover {
+    color: #dc2626;
+}
+
+/* dockspawn measures this separator for layout, so recolour it rather than hiding it */
+.tab-handle-content-seperator {
+    background: var(--line);
+    height: 1px;
+}
+
+/* ------------------------------------------------------------------ search panel */
+
+.search-panel {
+    background: var(--surface);
+    font-size: 14px;
+}
+
+.search-form {
+    padding: 16px 16px 4px;
+}
+
+.sp-section {
+    margin-bottom: 16px;
+}
+
+.sp-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.sp-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.sp-section-head .sp-label {
+    margin-bottom: 0;
+}
+
+/* #clear_all also matches an old rule in asbuilt.css, hence the id selector */
+.link-button,
+#clear_all.link-button {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--accent);
+    font: 500 13px var(--font);
+    cursor: pointer;
+}
+
+.link-button:hover {
+    text-decoration: underline;
+}
+
+/* pill selectors (document type, file kind) */
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pill {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: 500 13px var(--font);
+    cursor: pointer;
+    transition: background 0.1s, border-color 0.1s;
+}
+
+.pill:hover {
+    border-color: #cbd5e1;
+    background: var(--surface-2);
+}
+
+.pill.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.pills-small .pill {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.pills-small .pill.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+/* text inputs */
+.search-box,
+.combo {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box i {
+    position: absolute;
+    left: 11px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.search-box input,
+.combo input {
+    width: 100%;
+    height: 36px;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: 14px var(--font);
+    outline: none;
+}
+
+.search-box input {
+    padding: 0 10px 0 32px;
+}
+
+.combo input {
+    padding: 0 56px 0 10px;
+    text-overflow: ellipsis;
+}
+
+.search-box input:focus,
+.combo input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-box input::placeholder,
+.combo input::placeholder {
+    color: #94a3b8;
+}
+
+/* awesomplete wraps the input in a div; make it fill the row */
+.combo .awesomplete {
+    display: block;
+    width: 100%;
+}
+
+.combo .awesomplete > ul {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    background: var(--surface);
+    margin-top: 4px;
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 2000;
+}
+
+.combo .awesomplete > ul:before {
+    display: none;
+}
+
+.combo .awesomplete > ul > li {
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+.combo .awesomplete > ul > li[aria-selected="true"],
+.combo .awesomplete > ul > li:hover {
+    background: var(--accent-soft);
+    color: var(--ink);
+}
+
+.combo .awesomplete mark {
+    background: transparent;
+    color: var(--accent-dark);
+    font-weight: 600;
+}
+
+.combo-toggle,
+.combo-clear {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    z-index: 1;
+}
+
+.combo-toggle {
+    right: 6px;
+}
+
+.combo-clear {
+    right: 30px;
+}
+
+.combo-toggle:hover,
+.combo-clear:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+}
+
+/* filter fields, children indent under their parent */
+.field {
+    margin-bottom: 12px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.field-children {
+    margin: 10px 0 0 6px;
+    padding-left: 12px;
+    border-left: 2px solid var(--line);
+}
+
+.field-children:empty {
+    display: none;
+}
+
+/* ------------------------------------------------------------------ results */
+
+.results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.results-head strong {
+    color: var(--ink);
+}
+
+.thumbnails {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 16px 16px;
+    text-align: left;
+}
+
+.result-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.1s, box-shadow 0.1s;
+    text-decoration: none;
+    color: inherit;
+}
+
+.result-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.result-card.is-current {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.thumbnails .result-thumb {
+    display: block;
+    width: 100%;
+    height: 130px;
+    margin: 0;
+    object-fit: contain;  /* show the whole sheet or page */
+    object-position: center;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+}
+
+.result-file {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 22px;
+}
+
+.result-body {
+    padding: 10px 12px;
+}
+
+.result-title {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.result-meta {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.empty-state {
+    padding: 24px 8px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ------------------------------------------------------------------ description panel */
+
+.description-panel {
+    background: var(--surface);
+    height: 100%;
+    overflow-y: auto;
+}
+
+.desc {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 20px;
+}
+
+.desc-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.desc-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.desc-head h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.desc-position {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.desc-empty {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px 24px;
+    margin: 0;
+}
+
+.tag-grid > div {
+    min-width: 0;
+}
+
+.tag-grid dt {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tag-grid dd {
+    margin: 2px 0 0;
+    color: var(--ink);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.nav-btn {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    margin-top: 2px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.nav-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.nav-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* ------------------------------------------------------------------ help (Controls tab) */
+
+.help {
+    max-width: 760px;
+    padding: 28px 32px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.help h1 {
+    margin: 0 0 4px;
+    color: var(--ink);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.help .help-lead {
+    margin: 0 0 24px;
+    color: var(--muted);
+}
+
+.help h2 {
+    margin: 24px 0 10px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.help ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.help li {
+    margin: 6px 0;
+}
+
+.shortcuts {
+    border-collapse: collapse;
+}
+
+.shortcuts td {
+    padding: 6px 16px 6px 0;
+}
+
+kbd {
+    display: inline-block;
+    min-width: 18px;
+    padding: 2px 7px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: 12px var(--font);
+    text-align: center;
+}
+
+.help-credit {
+    margin-top: 32px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ------------------------------------------------------------------ map controls */
+
+.leaflet-bar {
+    border: 1px solid var(--line) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1) !important;
+    overflow: hidden;
+}
+
+.leaflet-bar a {
+    color: var(--text);
+}
+
+/* ------------------------------------------------------------------ search grid page */
+
+.grid-page {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.grid-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.grid-toolbar .sp-label {
+    margin: 0;
+}
+
+#documents-grid {
+    flex: 1;
+    margin: 16px 24px 24px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+/* home view pin / reset buttons and the message shown after saving */
+.home-view-control a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.home-view-control a.is-hidden {
+    display: none !important;
+}
+
+.map-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    z-index: 1000;
+    transform: translateX(-50%);
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    background: var(--header);
+    color: #fff;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+    transition: opacity 0.4s;
+    pointer-events: none;
+}
+
+.map-toast.hide {
+    opacity: 0;
+}
+
+/* dropdown used instead of pills when there are many document types or file kinds */
+.choice-select {
+    width: 100%;
+    max-width: 320px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: 14px var(--font);
+}
+
+.choice-select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.reset-zoom-control a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* PDF results and the page picker */
+.result-thumb.is-loading {
+    background: linear-gradient(90deg, var(--surface-2), var(--line), var(--surface-2));
+    background-size: 200% 100%;
+    animation: thumb-loading 1.2s infinite linear;
+}
+
+@keyframes thumb-loading {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+
+.result-badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 10px;
+    font-weight: 700;
+    vertical-align: 2px;
+}
+
+.page-control {
+    display: flex;
+    align-items: center;
+    background: #fff;
+}
+
+.page-control a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.page-control-label {
+    padding: 0 8px;
+    color: var(--ink);
+    font: 600 12px var(--font);
+    white-space: nowrap;
+}
+
+.desc-download {
+    margin-left: auto;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.desc-download:hover {
+    text-decoration: underline;
+}

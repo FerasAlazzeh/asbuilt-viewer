@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="{% static 'asbuilt/img/logo.svg' %}">
+    <title>Log in · {{ product_name }}</title>
+    <link rel="stylesheet" href="{% static 'asbuilt/css/app.css' %}">
+    <style>
+        body { position: static; overflow: auto; min-height: 100vh; margin: 0; }
+        .login {
+            max-width: 360px;
+            margin: 10vh auto 0;
+            padding: 32px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+        .login-logo { width: 48px; height: 48px; display: block; margin-bottom: 16px; }
+        .login h1 { margin: 0 0 4px; color: var(--ink); font-size: 20px; font-weight: 600; }
+        .login .help-lead { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+        .login label { display: block; margin: 0 0 4px; color: var(--ink); font-size: 13px; font-weight: 500; }
+        .login input {
+            width: 100%; height: 40px; box-sizing: border-box; margin-bottom: 16px; padding: 0 12px;
+            border: 1px solid var(--line); border-radius: var(--radius); font: 15px var(--font); color: var(--ink);
+        }
+        .login input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        .login button {
+            width: 100%; height: 42px; margin-top: 8px; border: 0; border-radius: var(--radius);
+            background: var(--accent); color: #fff; font: 600 15px var(--font); cursor: pointer;
+        }
+        .login button:hover { background: var(--accent-dark); }
+        .login-error {
+            margin: 0 0 16px; padding: 10px 12px; border-radius: var(--radius);
+            background: #fef2f2; color: #b91c1c; font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+{% include "partials/header.html" %}
+
+<main class="login">
+    <img class="login-logo" src="{% static 'asbuilt/img/logo.svg' %}" alt="">
+    <h1>Log in</h1>
+    <p class="help-lead">to {{ product_name }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <p class="login-error">{{ form.non_field_errors|join:" " }}</p>
+        {% endif %}
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}"
+               value="{{ form.username.value|default_if_none:'' }}" autocomplete="username" autofocus required>
+        <label for="{{ form.password.id_for_label }}">Password</label>
+        <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}"
+               autocomplete="current-password" required>
+        <button type="submit">Log in</button>
+    </form>
+</main>
+</body>
+</html>

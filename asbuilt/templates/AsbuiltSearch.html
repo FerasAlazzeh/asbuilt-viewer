@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product_name }} Search</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'asbuilt/img/logo.svg' %}">
+
+    <!--font awesome-->
+    <link rel="stylesheet" href="{% static 'asbuilt/css/font-awesome.css'%}">
+    <!--w2ui css-->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/w2ui@1.5.3/w2ui-1.5.min.css" />
+    <!--as built css, for header-->
+    <link rel="stylesheet" href="{% static 'asbuilt/css/asbuilt.css' %}">
+    <!--awesome complete-->
+    <!--app look and feel, overrides the styles above-->
+    <link rel="stylesheet" href="{% static 'asbuilt/css/app.css' %}">
+</head>
+<body class="grid-page">
+{% include "partials/header.html" %}
+<div class="grid-toolbar">
+    <span class="sp-label">Document type</span>
+    <div class="pills" id="doc_type_pills"></div>
+</div>
+<div id="documents-grid"></div>
+
+
+<script src="{% static 'asbuilt/js/root_api.js' %}" type="text/javascript"></script>
+
+<!--jquery plugin-->
+<script src="{% static 'asbuilt/js/jquery/jquery-2.1.4.min.js' %}"></script>
+<!--w2ui grid js plugin-->
+<script type="text/javascript" src="{% static 'asbuilt/js/w2ui/w2ui.js' %}"></script>
+<!--custom js for this page-->
+<script src="{% static 'asbuilt/js/asbuilt-search/asbuilt-search.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+# For running the tests, including the S3 storage tests (uses a fake S3, no AWS account needed)
+-r requirements.txt
+django-storages[s3]>=1.14
+moto>=5.0

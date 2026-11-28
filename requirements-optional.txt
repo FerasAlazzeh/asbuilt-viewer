@@ -1,0 +1,6 @@
+# Amazon S3 (or S3-compatible) file storage, see "File storage" in the README
+django-storages[s3]>=1.14
+# Oracle database backend
+oracledb>=2.0
+# LDAP / Active Directory login
+django-auth-ldap>=5.0

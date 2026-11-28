@@ -1,0 +1,312 @@
+/* Extras for the admin (django-unfold handles the overall look). Uses unfold's colour variables so it
+   follows its light and dark themes. */
+
+.admin-thumb {
+    display: block;
+    width: 72px;
+    height: 48px;
+    object-fit: cover;
+    border: 1px solid var(--color-base-200);
+    border-radius: 6px;
+    background: var(--color-base-50);
+}
+
+.admin-thumb-file {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-base-500);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.admin-tag {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+    padding: 1px 8px;
+    border: 1px solid var(--color-base-200);
+    border-radius: 999px;
+    background: var(--color-base-50);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.admin-tag b {
+    color: var(--color-base-500);
+    font-weight: 600;
+}
+
+.admin-preview {
+    display: block;
+    max-width: 220px;
+    max-height: 140px;
+    border: 1px solid var(--color-base-200);
+    border-radius: 6px;
+}
+
+.admin-file-link {
+    white-space: nowrap;
+}
+
+.dark .admin-thumb,
+.dark .admin-tag,
+.dark .admin-preview {
+    border-color: var(--color-base-700);
+    background: var(--color-base-800);
+}
+
+.dark .admin-tag b {
+    color: var(--color-base-400);
+}
+
+.admin-file-link {
+    color: var(--color-primary-600);
+}
+
+.dark .admin-file-link {
+    color: var(--color-primary-400);
+}
+
+/* ------------------------------------------------------------------ bulk upload page */
+
+.bulk {
+    max-width: 1100px;
+}
+
+.bulk-head h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--color-base-900);
+}
+
+.bulk-head p,
+.bulk-help {
+    margin: 0;
+    color: var(--color-base-500);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.bulk-head {
+    margin-bottom: 20px;
+}
+
+.bulk-card {
+    margin-bottom: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--color-base-200);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.bulk-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-base-900);
+}
+
+.bulk-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--color-primary-600);
+    color: #fff;
+    font-size: 12px;
+}
+
+.bulk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px 20px;
+}
+
+.bulk-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-base-900);
+}
+
+.bulk-field .bulk-help {
+    margin-top: 4px;
+}
+
+.bulk-field-error,
+.bulk-error {
+    margin: 6px 0 0;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.bulk-error {
+    margin-bottom: 16px;
+}
+
+.bulk-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.bulk-button {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--color-primary-600);
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.bulk-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* drop zones (bulk upload and the document form's Files section) */
+.dropzone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 26px 16px;
+    border: 2px dashed var(--color-base-300);
+    border-radius: 10px;
+    background: var(--color-base-50);
+    color: var(--color-base-500);
+    font-size: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.1s, background 0.1s;
+}
+
+.dropzone strong {
+    color: var(--color-base-900);
+    font-size: 14px;
+}
+
+.dropzone:hover,
+.dropzone.is-over {
+    border-color: var(--color-primary-500);
+    background: var(--color-primary-50);
+}
+
+.dropzone-icon {
+    color: var(--color-primary-600);
+    font-size: 30px !important;
+}
+
+.dropzone input[type=file] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bulk-files {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bulk-file {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.4fr) 28px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--color-base-100);
+    font-size: 13px;
+}
+
+.bulk-results .bulk-file {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.bulk-file-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 36px;
+    object-fit: cover;
+    border: 1px solid var(--color-base-200);
+    border-radius: 4px;
+    background: var(--color-base-50);
+    color: var(--color-base-500);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.bulk-file-name {
+    overflow: hidden;
+    color: var(--color-base-900);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bulk-file-status {
+    color: var(--color-base-500);
+}
+
+.bulk-file-remove {
+    border: 0;
+    background: none;
+    color: var(--color-base-400);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.bulk-file.is-uploading .bulk-file-status { color: var(--color-primary-600); }
+.bulk-file.is-created .bulk-file-status a,
+.bulk-file.is-added .bulk-file-status a { color: #059669; }
+.bulk-file.is-skipped .bulk-file-status a { color: #b45309; }
+.bulk-file.is-error .bulk-file-status { color: #dc2626; }
+.bulk-file:not(.bulk-file) .bulk-file-remove,
+.bulk-file.is-created .bulk-file-remove,
+.bulk-file.is-added .bulk-file-remove,
+.bulk-file.is-skipped .bulk-file-remove { visibility: hidden; }
+
+.dark .bulk-card { background: var(--color-base-900); border-color: var(--color-base-700); }
+.dark .bulk-head h1, .dark .bulk-card h2, .dark .bulk-field label, .dark .bulk-file-name,
+.dark .dropzone strong { color: var(--color-base-100); }
+.dark .dropzone { background: var(--color-base-800); border-color: var(--color-base-600); }
+.dark .bulk-file { border-color: var(--color-base-800); }
+.dark .bulk-file-thumb { background: var(--color-base-800); border-color: var(--color-base-700); }
+
+/* document form: drop zone above the files table, and new-file previews */
+.files-dropzone {
+    margin: 0 0 12px;
+}
+
+.new-file-preview {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--color-base-500);
+}
+
+.new-file-preview img {
+    width: 72px;
+    height: 48px;
+    object-fit: cover;
+    border: 1px solid var(--color-base-200);
+    border-radius: 4px;
+}

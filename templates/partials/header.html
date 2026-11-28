@@ -1,0 +1,19 @@
+{% load static %}
+<header class="app-header" id="header">
+    <a class="app-brand" href="{% url 'asbuilt-viewer' %}">
+        <img src="{% static 'asbuilt/img/logo.svg' %}" alt="" class="app-logo">
+        <span>{{ product_name }}</span>
+    </a>
+    {% if user.is_authenticated %}
+    <nav class="app-nav">
+        {% url 'asbuilt-viewer' as viewer_url %}{% url 'asbuilt-search' as search_url %}
+        <a href="{{ viewer_url }}" target="_blank" {% if request.path == viewer_url %}class="active"{% endif %}>Viewer</a>
+        <a href="{{ search_url }}" target="_blank" {% if request.path == search_url %}class="active"{% endif %}>Search</a>
+        <a href="{% url 'admin:index' %}" target="_blank">Admin</a>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="app-nav-logout" title="Log out {{ user.get_username }}">Log out</button>
+        </form>
+    </nav>
+    {% endif %}
+</header>
