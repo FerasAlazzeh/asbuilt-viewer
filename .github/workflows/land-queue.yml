@@ -16,5 +16,38 @@ concurrency:
 
 jobs:
   queue:
-    uses: FerasAlazzeh/agentbox/.github/workflows/land-queue-reusable.yml@main
-    secrets: inherit
+    # Public repo cannot call a private reusable workflow, so run the shared script directly.
+    # Never run on external fork PRs or fork workflow runs.
+    if: >-
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check LAND_QUEUE_TOKEN secret
+        id: auth
+        env:
+          HAS_TOKEN: ${{ secrets.LAND_QUEUE_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::notice::LAND_QUEUE_TOKEN secret is not set on ${{ github.repository }} yet; skipping land-queue run."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout land-queue script
+        if: steps.auth.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: FerasAlazzeh/agentbox
+          ref: main
+          sparse-checkout: agentbox/land-queue.py
+          token: ${{ secrets.LAND_QUEUE_TOKEN }}
+          persist-credentials: false
+
+      - name: Run FIFO land queue
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.LAND_QUEUE_TOKEN }}
+        run: python3 agentbox/land-queue.py --repo "${{ github.repository }}"
