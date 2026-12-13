@@ -1,0 +1,20 @@
+name: Land Queue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, ready_for_review, unlabeled]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: land-queue
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    uses: FerasAlazzeh/agentbox/.github/workflows/land-queue-reusable.yml@main
+    secrets: inherit
