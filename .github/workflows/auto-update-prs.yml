@@ -1,0 +1,206 @@
+# Automatically updates one behind auto-merge PR at a time (FIFO) so strict
+# branch protection drains cleanly without O(N^2) CI churn.
+# Requires repository secret AUTO_UPDATE_TOKEN (Fine-Grained PAT with
+# Contents: Read & write + Pull requests: Read & write) so branch updates
+# trigger pull_request CI workflows.
+name: Auto-update PRs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [auto_merge_enabled]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: auto-update-prs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+  statuses: read
+
+jobs:
+  update-next-pr:
+    # Never run on external fork PRs or fork workflow runs.
+    if: >-
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
+      (github.event_name != 'workflow_run' || (
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.event == 'pull_request' &&
+        github.event.workflow_run.conclusion != 'success'
+      ))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check AUTO_UPDATE_TOKEN secret
+        id: auth
+        env:
+          HAS_TOKEN: ${{ secrets.AUTO_UPDATE_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::notice::AUTO_UPDATE_TOKEN secret is not set on ${{ github.repository }} yet; skipping auto-update."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update next clean auto-merge PR (FIFO)
+        if: steps.auth.outputs.ready == 'true'
+        uses: actions/github-script@v9
+        env:
+          AUTO_UPDATE_TOKEN: ${{ secrets.AUTO_UPDATE_TOKEN }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const defaultBranch = 'main';
+            const writer = getOctokit(process.env.AUTO_UPDATE_TOKEN);
+
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner,
+              repo,
+              state: 'open',
+              base: defaultBranch,
+              sort: 'created',
+              direction: 'asc',
+              per_page: 100,
+            });
+
+            const candidates = pulls.filter(
+              (pr) =>
+                !pr.draft &&
+                pr.auto_merge !== null &&
+                pr.head.repo &&
+                pr.head.repo.full_name === `${owner}/${repo}`,
+            );
+
+            if (candidates.length === 0) {
+              core.info('No open non-draft PRs with auto-merge enabled.');
+              return;
+            }
+
+            async function getPullWithMergeState(pullNumber) {
+              for (let attempt = 1; attempt <= 6; attempt++) {
+                const { data } = await github.rest.pulls.get({
+                  owner,
+                  repo,
+                  pull_number: pullNumber,
+                });
+                if (data.mergeable_state && data.mergeable_state !== 'unknown') {
+                  return data;
+                }
+                if (attempt < 6) {
+                  core.info(`PR #${pullNumber} mergeable_state is unknown (attempt ${attempt}/6); waiting 5s...`);
+                  await new Promise((resolve) => setTimeout(resolve, 5000));
+                }
+              }
+              const { data } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: pullNumber,
+              });
+              return data;
+            }
+
+            async function getCheckHealth(sha) {
+              const [{ data: checks }, { data: combined }] = await Promise.all([
+                github.rest.checks.listForRef({ owner, repo, ref: sha, per_page: 100 }),
+                github.rest.repos.getCombinedStatusForRef({ owner, repo, ref: sha }),
+              ]);
+
+              const externalChecks = checks.check_runs.filter((c) => c.name !== 'update-next-pr');
+              const activeCheck = externalChecks.some(
+                (c) => c.status === 'queued' || c.status === 'in_progress',
+              );
+              const failedConclusions = new Set([
+                'failure',
+                'timed_out',
+                'cancelled',
+                'action_required',
+                'startup_failure',
+              ]);
+              const failedCheck = externalChecks.some(
+                (c) => c.status === 'completed' && failedConclusions.has(c.conclusion),
+              );
+              const failedStatus = combined.statuses.some(
+                (s) => s.state === 'failure' || s.state === 'error',
+              );
+              const pendingStatus = combined.statuses.some((s) => s.state === 'pending');
+
+              return {
+                hasFailure: failedCheck || failedStatus,
+                isActive: activeCheck || pendingStatus,
+                hasAnyChecks: externalChecks.length > 0 || combined.statuses.length > 0,
+              };
+            }
+
+            const behindPrs = [];
+
+            for (const item of candidates) {
+              const pr = await getPullWithMergeState(item.number);
+              const state = pr.mergeable_state;
+              core.info(`PR #${pr.number} (${pr.head.ref}): mergeable_state=${state}`);
+
+              if (state === 'dirty') {
+                core.notice(`Skipping PR #${pr.number} (${pr.head.ref}): merge conflict requires manual resolution.`);
+                continue;
+              }
+
+              if (state === 'unknown') {
+                core.notice(`Skipping PR #${pr.number} (${pr.head.ref}): mergeable_state remained unknown.`);
+                continue;
+              }
+
+              if (state === 'behind') {
+                behindPrs.push(pr);
+                continue;
+              }
+
+              // PR is already up-to-date with base (clean / unstable / blocked / has_hooks).
+              if (state === 'clean') {
+                core.info(`PR #${pr.number} is clean and ready to auto-merge; waiting for it to land.`);
+                return;
+              }
+
+              const health = await getCheckHealth(pr.head.sha);
+              if (health.isActive) {
+                core.info(`PR #${pr.number} is up-to-date with CI actively running; waiting before updating others.`);
+                return;
+              }
+
+              const updatedAgeMs = Date.now() - Date.parse(pr.updated_at);
+              if (!health.hasAnyChecks && !health.hasFailure && updatedAgeMs < 120_000) {
+                core.info(`PR #${pr.number} is freshly up-to-date and waiting for CI to start; waiting.`);
+                return;
+              }
+
+              core.info(
+                `PR #${pr.number} is up-to-date (${state}, hasFailure=${health.hasFailure}, hasAnyChecks=${health.hasAnyChecks}) and not actively progressing; continuing queue.`,
+              );
+            }
+
+            for (const target of behindPrs) {
+              try {
+                await writer.rest.pulls.updateBranch({
+                  owner,
+                  repo,
+                  pull_number: target.number,
+                  expected_head_sha: target.head.sha,
+                });
+                core.info(`Updated PR #${target.number} (${target.head.ref}) with latest ${defaultBranch}.`);
+                return;
+              } catch (err) {
+                if (err.status === 422) {
+                  core.notice(`Could not update PR #${target.number} (422: ${err.message}); trying next candidate.`);
+                  continue;
+                }
+                throw err;
+              }
+            }
+
+            core.info('No eligible behind PRs to update.');
